@@ -1,0 +1,105 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Initiative</title>
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+    {% comment %} <link rel="stylesheet" href="{% static 'core/bootstrap.min.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Live reload script
+        document.write('<script src="http://' + (location.host || 'localhost').split(':')[0] + ':35729/livereload.js?snipver=1"></' + 'script>');
+    </script>
+    <style>
+        /* Map and marker styles */
+    .map-container { max-width:900px; margin:18px auto; }
+    /* region-map hides by default; active-map shows the selected region */
+    .region-map { position:relative; display:none; }
+    .region-map.active-map { display:block; }
+        .map-image { width:100%; height:auto; display:block; border-radius:6px; }
+        .marker { position:absolute; width:18px; height:18px; border-radius:50%; background:#ff5722; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.25); transform:translate(-50%, -50%); cursor:pointer; }
+        .marker.green { background:#28a745; }
+        .marker.blue { background:#007bff; }
+        .marker .marker-tooltip { position:absolute; left:50%; top:-10px; transform:translate(-50%, -100%); background:#fff; padding:6px 8px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,0.12); font-size:12px; display:none; white-space:nowrap; }
+        .marker:hover .marker-tooltip { display:block; }
+        /* Small legend */
+        .map-legend { position:absolute; right:12px; bottom:12px; background:#ffffffcc; padding:8px 10px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.08); font-size:13px; }
+        .map-legend .legend-item { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+        .legend-swatch { width:12px; height:12px; border-radius:2px; border:1px solid #eee; }
+    .map-placeholder { width:100%; height:320px; background:#f5f5f5; border:1px dashed #ddd; display:flex; align-items:center; justify-content:center; color:#666; border-radius:6px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="{% url 'homepage' %}"><img src="{% static 'core/Screenshot_20250509-190116-removebg-preview.png' %}" alt="Global Initiative Logo"></a>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'homepage' %}" class="nav-item">Home</a>
+                <a href="{% url 'about' %}" class="nav-item">About us</a>
+                <a href="#" class="nav-item">Our Work</a>
+                <a href="{% url 'volunteer' %}" class="nav-item">Get involved</a>
+                <a href="{% url 'donate' %}" class="nav-item">Donate</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="{% url 'contact' %}" class="contact-btn">Contact us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="mobile-menu">
+                <div class="nav-links">
+                    <a href="{% url 'homepage' %}" class="nav-item">Home</a>
+                    <a href="{% url 'about' %}" class="nav-item">About us</a>
+                    <a href="#" class="nav-item">Our Work</a>
+                    <a href="{% url 'volunteer' %}" class="nav-item">Get involved</a>
+                    <a href="{% url 'donate' %}" class="nav-item">Donate</a>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="{% url 'contact' %}" class="contact-btn">Contact us <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    {% block 'main' %} {% endblock %}
+
+    
+
+    <script>
+        // Ensure markers stay positioned relative to the image container when resized
+        (function(){
+            const img = document.getElementById('nigeriaMapImg');
+            const markers = document.querySelectorAll('.marker');
+
+            function reposition() {
+                // container bounds used only if needed for advanced calculations later
+                const rect = img.getBoundingClientRect();
+                // markers are already positioned with percentage inline styles
+                // but ensure they remain clickable by setting transform origin
+                markers.forEach(m => m.style.pointerEvents = 'auto');
+            }
+
+            window.addEventListener('resize', reposition);
+            if (img.complete) reposition(); else img.onload = reposition;
+
+            // Example click hook
+            document.getElementById('marker-lagos').addEventListener('click', ()=> alert('Lagos — project details placeholder'));
+            document.getElementById('marker-abuja').addEventListener('click', ()=> alert('Abuja — project details placeholder'));
+            document.getElementById('marker-kano').addEventListener('click', ()=> alert('Kano — project details placeholder'));
+        })();
+    </script>
+
+    <script src="{% static 'core/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now - Global Initiative</title>
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}"">
+    <link rel='stylesheet' href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="{% url 'homepage' %}"><img src="{% static 'core/Screenshot_20250509-190116-removebg-preview.png' %}" alt="Global Initiative Logo"></a>
+            </div>
+            <div class="nav-links">
+                {% comment %} <a href="{% url 'homapage' %}" class="nav-item">Home</a> {% endcomment %}
+                <a href="{% url 'about' %}" class="nav-item">About us</a>
+                <a href="#" class="nav-item">Our Work</a>
+                <a href="{% url 'volunteer' %}" class="nav-item">Get involved</a>
+                <a href="{% url 'donate' %}" class="nav-item">Donate</a>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="{% url 'contact' %}" class="contact-btn">Contact us <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="mobile-menu">
+                <div class="nav-links">
+                    {% comment %} <a href="{% url 'homapage' %}" class="nav-item">Home</a> {% endcomment %}
+                    <a href="{% url 'about' %}" class="nav-item">About us</a>
+                    <a href="#" class="nav-item">Our Work</a>
+                    <a href="get-involved.html" class="nav-item">Get involved</a>
+                    <a href="{% url 'donate' %}" class="nav-item">Donate</a>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="{% url 'contact' %}" class="contact-btn">Contact us <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="donate-hero">
+            <h1>Making A Donation For Our Mission</h1>
+            <p>When you donate, you're supporting effective care to children and women - an investment in the leaders of tomorrow.</p>
+        </section>
+        <section class="donation-form-section">
+            <form class="donation-form" method="post">
+                {% csrf_token %}
+                <label for="program">Donate to Our Mission or a program of choice</label>
+                <select id="program" name="mission" required>
+                    <option value="" selected disabled>--- SELECT MISSION TO DONATE TO ---</option>
+                    {% for mission in mission_list %}
+                    <option value={{mission.id}}>{{mission}}</option>
+                    {% endfor %}
+                </select>
+
+                <div class="amount-section">
+                    <label>Donation Amount</label>
+                    <div class="amount-options">
+                        <button class="donation-btn" id="btn1000" value= 1000 type="button">&#8358;1000</button>
+                        <button class="donation-btn" id="btn2500" value= 2500 type="button">&#8358;2500</button>
+                        <button class="donation-btn" id="btn5000" value= 5000 type="button">&#8358;5000</button>
+                        <button class="donation-btn" id="btn10000" value= 10000 type="button">&#8358;10000</button>
+                        <button class="donation-btn" id="btn50000" value= 50000 type="button">&#8358;50000</button>
+                        <button id="" type="button" class="custom-amount-btn">Custom Amount</button>
+                    </div>
+                    <input name="amount" type="text" class="custom-amount" placeholder="&#8358;600" required>
+                </div>
+
+                {% comment %} <div class="payment-section">
+                    <label>Select Payment Method</label>
+                    <div class="payment-methods">
+                        <label><input type="radio" name="payment" checked> Credit Card</label>
+                        <label><input type="radio" name="payment"> Pay Pal</label>
+                    </div>
+
+                    <div class="card-section">
+                        <label>Credit Card Number</label>
+                        <input type="text" class="card-input" placeholder="">
+                    </div>
+                </div> {% endcomment %}
+
+                <div class="personal-info">
+                    <h3>Personal Information</h3>
+                    <div class="name-row">
+                        <div class="name-field">
+                            <label>First Name</label>
+                            {{form.first_name}}
+                        </div>
+                        <div class="name-field">
+                            <label>Last Name</label>
+                            {{form.last_name}}
+                        </div>
+                    </div>
+                    <div class="email-field">
+                        <label>Email Address</label>
+                        {{form.email}}
+                    </div>
+                </div>
+
+                <div class="donation-total">
+                    <p>Donation Total: <span class="amount">&#8358;</span></p>
+                </div>
+                <button type="submit" class="donate-now">Donate Now</button>
+            </form>
+        </section>
+    </main>
+    <footer id="footer-placeholder"></footer>
+    <script src="{% static 'core/script.js' %}"></script>
+    <script src="{% static 'core/jquery.min.js' %}"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('.donation-btn').on('click', function() {
+                const amount = $(this).val(); // Get the value of the clicked button
+                $('.custom-amount').val(amount);
+                $('.amount').text(' \u20A6' + amount);
+            })
+            $('.custom-amount').keyup(function() {
+                const customAmount = $(this).val();
+                //$('.custom-amount').val(customAmount);
+                $('.amount').text(' \u20A6' + customAmount);
+            })
+        })
+    </script>
+</body>
+</html>

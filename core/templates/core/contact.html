@@ -1,0 +1,158 @@
+{% extends "core/layout.html" %}
+{% block 'main' %}
+
+<style>
+    .alert {
+            position: relative;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid transparent;
+            border-radius: 0.25rem;
+        }
+
+        .alert-heading {
+            color: inherit;
+        }
+
+        .alert-link {
+            font-weight: 700;
+        }
+
+        .alert-dismissible {
+            padding-right: 4rem;
+        }
+
+        .alert-dismissible .close {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 0.75rem 1.25rem;
+            color: inherit;
+        }
+
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .alert-danger hr {
+            border-top-color: #f1b0b7;
+        }
+
+        .alert-danger .alert-link {
+            color: #491217;
+        }
+
+        .alert-success {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .alert-success hr {
+            border-top-color: #b1dfbb;
+        }
+
+        .alert-success .alert-link {
+            color: #0b2e13;
+        }
+
+</style>
+
+<main>
+        {% for message in messages %}
+			<div class="alert alert-{{ message.tags }} {% if message.tags == 'error' %} alert-danger {% endif %} alert-dismissible fade show">
+				{% if message.tags == 'error' %}
+				<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="me-2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+				{{ message }}
+				{% else %}
+				<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="me-2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+				{{ message }}
+				{% endif %}
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close">
+				</button>
+			</div>
+		{% endfor %}
+
+        {% if form.errors %}
+			{% for key, error in form.errors.items %}
+			<div class="alert alert-danger alert-dismissible fade show">
+				<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="me-2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+				{{ error }}
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close">
+				</button>
+			</div>
+			{% endfor %}
+		{% endif %}
+
+        <section class="contact-hero" style="padding-left: 40px; padding-top: 30px;">
+            <h1>Contact Us</h1>
+            <p>Making Global Impact, One Community At A Time.</p>
+        </section>
+
+        <section class="contact-section">
+            <form class="contact-form" method="post">
+
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name</label>
+                        {{form.first_name}}
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name</label>
+                        {{form.last_name}}
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        {{form.email}}
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        {{form.phone}}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    {{form.subject}}
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    {{form.message}}
+                </div>
+                <button class="submit-btn">Send Your Message</button>
+            </form>
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:brightstarsglobalinitiative@gmail.com"><p>brightstarglobal@gmail.com</p></a>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+234 00000 00000"><p>+234 00000 00000</p></a>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Some Where in the World</p>
+                </div>
+                <div class="info-item social-profiles">
+                    <i class="fas fa-share-alt"></i>
+                    <div class="social-content">
+                        <p>Social Profiles</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer-placeholder"></footer>
+
+{% endblock %}
